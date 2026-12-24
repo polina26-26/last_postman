@@ -1,6 +1,7 @@
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE, PLAYER_SCALE, DOG_SCALE
 import arcade
 from pyglet.graphics import Batch
+from views.start_view import StartView
 import random
 
 
@@ -49,10 +50,6 @@ class Dog(arcade.Sprite):
 
         self.idle_texture = arcade.load_texture("")
         self.texture = self.idle_texture
-
-
-class StartView(arcade.View):
-    ...
 
 
 class GameM:
