@@ -77,8 +77,9 @@ class StartView(arcade.View):
         self.theme_text.draw()
 
     def _start_game(self):
-        # Позже здесь будет переход к GameView; пока просто остаёмся на старте
-        self.window.show_view(self)
+        from views.map_view import MapView
+        self.window.show_view(MapView())
+
 
     def on_key_press(self, key, modifiers):
         if key in (arcade.key.ENTER, arcade.key.SPACE):
