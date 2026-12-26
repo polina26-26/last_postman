@@ -21,34 +21,44 @@ class GameView(arcade.View):
         # карта и сцена
         self.tile_map = arcade.load_tilemap("maps/level_1.tmx", scaling=1.0)
         self.scene = arcade.Scene.from_tilemap(self.tile_map)
+
+        # размеры карты (для ограничения камеры)
         self.map_width = 40 * 64
         self.map_height = 30 * 64
 
-        # игрок (пока простой спрайт, без анимации)
+        # --- спавн почтальона из PlayerSpawn ---
         self.player = arcade.Sprite("images/Postmen_1.png", scale=PLAYER_SCALE)
-        self.player.center_x = PLAYER_START_X
-        self.player.center_y = PLAYER_START_Y
+        player_spawns = self.tile_map.object_lists.get("PlayerSpawn")
+        if player_spawns:
+            p = player_spawns[0].shape
+            self.player.center_x = p[0]
+            self.player.center_y = p[1]
+        else:
+            self.player.center_x = PLAYER_START_X
+            self.player.center_y = PLAYER_START_Y
         self.player_list = arcade.SpriteList()
         self.player_list.append(self.player)
 
-        # физика
-        self.physics_engine = arcade.PhysicsEngineSimple(self.player, arcade.SpriteList())
+        self.collision_list = self.scene.get_sprite_list("collision")
+        if self.collision_list is None:
+            self.collision_list = arcade.SpriteList()
+        self.physics_engine = arcade.PhysicsEngineSimple(self.player, self.collision_list)
 
-        # собаки (статично, для проверки)
+        # --- собаки из DogSpawns ---
         self.dog_list = arcade.SpriteList()
-        dogs_layer = self.scene.get_sprite_list("dogs")
-        if dogs_layer is not None:
-            for tile in dogs_layer:
+        dog_spawns = self.tile_map.object_lists.get("DogSpawns")
+        if dog_spawns:
+            for obj in dog_spawns:
+                p = obj.shape
                 dog = arcade.Sprite("images/Dog.png", scale=DOG_SCALE)
-                dog.center_x = tile.center_x
-                dog.center_y = tile.center_y
+                dog.center_x = p[0]
+                dog.center_y = p[1]
                 self.dog_list.append(dog)
 
         # камера
         self.camera = arcade.camera.Camera2D()
         self.camera.position = (self.player.center_x, self.player.center_y)
 
-        # клавиши
         self.keys = set()
 
     def on_show_view(self):
