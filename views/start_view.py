@@ -77,8 +77,8 @@ class StartView(arcade.View):
         self.theme_text.draw()
 
     def _start_game(self):
-        from views.map_view import MapView
-        self.window.show_view(MapView())
+        from views.game_view import GameView
+        self.window.show_view(GameView())
 
 
     def on_key_press(self, key, modifiers):
